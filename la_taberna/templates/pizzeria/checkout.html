@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout - La Taberna{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">📝 Finalizar Pedido</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="checkout-container">
+            <form method="post" class="checkout-form">
+                {% csrf_token %}
+                
+                <div class="form-section">
+                    <h3>👤 Datos del Cliente</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nombre">Nombre *</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="apellidos">Apellidos *</label>
+                            <input type="text" id="apellidos" name="apellidos" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono *</label>
+                            <input type="tel" id="telefono" name="telefono" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>🍕 Tipo de Servicio</h3>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="tipo_servicio" value="Mesa" checked>
+                            <span class="radio-label">🪑 En Mesa</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="tipo_servicio" value="ParaLlevar">
+                            <span class="radio-label">📦 Para Llevar</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="tipo_servicio" value="Domicilio">
+                            <span class="radio-label">🚴 Delivery</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>💳 Forma de Pago</h3>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="forma_pago" value="Efectivo" checked>
+                            <span class="radio-label">💵 Efectivo</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="forma_pago" value="Tarjeta">
+                            <span class="radio-label">💳 Tarjeta</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="forma_pago" value="Yape">
+                            <span class="radio-label">📱 Yape</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="forma_pago" value="Plin">
+                            <span class="radio-label">📱 Plin</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>📝 Observaciones</h3>
+                    <textarea name="observaciones" rows="3" placeholder="Instrucciones especiales, alergias, etc."></textarea>
+                </div>
+
+                <div class="checkout-summary">
+                    <h3>🧾 Resumen</h3>
+                    <div class="summary-items">
+                        {% for item in cart_items %}
+                        <div class="summary-item">
+                            <span>{{ item.cantidad }}x {{ item.nombre }} {% if item.tamanio %}({{ item.tamanio }}){% endif %}</span>
+                            <span>S/ {{ item.subtotal }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="summary-total">
+                        <span>Total a Pagar:</span>
+                        <span class="total-amount">S/ {{ cart_total }}</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                    ✅ Confirmar Pedido
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

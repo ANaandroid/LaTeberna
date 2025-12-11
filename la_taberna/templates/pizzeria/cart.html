@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Carrito de Compras - La Taberna{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">🛒 Tu Carrito</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if cart_items %}
+        <div class="cart-container">
+            <div class="cart-items">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Tamaño</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                            <th>Subtotal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in cart_items %}
+                        <tr>
+                            <td class="cart-product">
+                                <span class="cart-emoji">{% if item.tipo == 'Pizza' %}🍕{% elif item.tipo == 'Bebida' %}🥤{% elif item.tipo == 'Combo' %}🎁{% else %}📦{% endif %}</span>
+                                <span class="cart-name">{{ item.nombre }}</span>
+                            </td>
+                            <td>{{ item.tamanio|default:"-" }}</td>
+                            <td>S/ {{ item.precio }}</td>
+                            <td>
+                                <form action="{% url 'pizzeria:update_cart' %}" method="post" class="quantity-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="cart_key" value="{{ item.cart_key }}">
+                                    <button type="submit" name="cantidad" value="{{ item.cantidad|add:-1 }}" class="btn btn-sm">−</button>
+                                    <span class="quantity">{{ item.cantidad }}</span>
+                                    <button type="submit" name="cantidad" value="{{ item.cantidad|add:1 }}" class="btn btn-sm">+</button>
+                                </form>
+                            </td>
+                            <td class="subtotal">S/ {{ item.subtotal }}</td>
+                            <td>
+                                <form action="{% url 'pizzeria:remove_from_cart' %}" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="cart_key" value="{{ item.cart_key }}">
+                                    <button type="submit" class="btn btn-sm btn-danger">🗑️</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cart-summary">
+                <h3>Resumen del Pedido</h3>
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span>S/ {{ cart_total }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery:</span>
+                    <span>S/ 0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span>S/ {{ cart_total }}</span>
+                </div>
+                <a href="{% url 'pizzeria:checkout' %}" class="btn btn-primary btn-lg btn-block">
+                    Proceder al Checkout
+                </a>
+                <a href="{% url 'pizzeria:menu' %}" class="btn btn-secondary btn-block">
+                    Seguir Comprando
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-cart">
+            <span class="empty-icon">🛒</span>
+            <h2>Tu carrito está vacío</h2>
+            <p>¡Agrega algunas pizzas deliciosas!</p>
+            <a href="{% url 'pizzeria:menu' %}" class="btn btn-primary btn-lg">Ver Menú</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

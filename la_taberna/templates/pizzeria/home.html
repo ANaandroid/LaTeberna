@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}La Taberna - Pizzería Artesanal{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Pizzería La Taberna</h1>
+        <p class="hero-subtitle">Las mejores pizzas artesanales con ingredientes frescos</p>
+        <a href="{% url 'pizzeria:menu' %}" class="btn btn-primary btn-lg">Ver Menú</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Nuestras Pizzas Destacadas</h2>
+        <div class="product-grid">
+            {% for pizza in pizzas_destacadas %}
+            <div class="product-card">
+                <div class="product-badge">🔥 Popular</div>
+                <div class="product-image">
+                    <span class="product-emoji">🍕</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">{{ pizza.nombre }}</h3>
+                    <p class="product-description">{{ pizza.descripcion|default:"Deliciosa pizza artesanal" }}</p>
+                    {% with pizza.tamanio_precios.all as precios %}
+                    {% if precios %}
+                    <div class="product-prices">
+                        {% for tp in precios %}
+                        <span class="price-tag">{{ tp.tamanio }}: S/ {{ tp.precio }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% endwith %}
+                    <a href="{% url 'pizzeria:menu' %}" class="btn btn-secondary">Ver opciones</a>
+                </div>
+            </div>
+            {% empty %}
+            <p class="no-products">No hay pizzas disponibles en este momento.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if combos %}
+<section class="section section-dark">
+    <div class="container">
+        <h2 class="section-title">Combos Especiales</h2>
+        <div class="product-grid">
+            {% for combo in combos %}
+            <div class="product-card combo-card">
+                <div class="product-badge badge-combo">💰 Ahorra</div>
+                <div class="product-image">
+                    <span class="product-emoji">🎁</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">{{ combo.nombre }}</h3>
+                    <p class="product-description">{{ combo.descripcion }}</p>
+                    <div class="product-price">S/ {{ combo.precio_base }}</div>
+                    <form action="{% url 'pizzeria:add_to_cart' %}" method="post" class="add-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="producto_id" value="{{ combo.id }}">
+                        <input type="hidden" name="precio" value="{{ combo.precio_base }}">
+                        <button type="submit" class="btn btn-primary">Agregar al carrito</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="section features">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature">
+                <span class="feature-icon">🚴</span>
+                <h3>Delivery Rápido</h3>
+                <p>Entrega en menos de 45 minutos</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🌿</span>
+                <h3>Ingredientes Frescos</h3>
+                <p>Solo usamos los mejores ingredientes</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">👨‍🍳</span>
+                <h3>Receta Artesanal</h3>
+                <p>Masa casera preparada al momento</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
