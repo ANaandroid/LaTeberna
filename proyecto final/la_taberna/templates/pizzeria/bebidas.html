@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Bebidas - La Taberna{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">🥤 Bebidas</h1>
+        <p class="page-subtitle">Refrescantes bebidas para acompañar tu pizza</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="product-grid">
+            {% for bebida in bebidas %}
+            <div class="product-card beverage-card">
+                <div class="product-image">
+                    {% if 'Chicha' in bebida.nombre %}
+                    <span class="product-emoji">🍇</span>
+                    {% elif 'Café' in bebida.nombre %}
+                    <span class="product-emoji">☕</span>
+                    {% elif 'Vino' in bebida.nombre %}
+                    <span class="product-emoji">🍷</span>
+                    {% elif 'Mate' in bebida.nombre or 'Té' in bebida.nombre %}
+                    <span class="product-emoji">🍵</span>
+                    {% else %}
+                    <span class="product-emoji">🥤</span>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">{{ bebida.nombre }}</h3>
+                    <p class="product-description">{{ bebida.descripcion }}</p>
+                    <div class="product-price">S/ {{ bebida.precio_base }}</div>
+                    <form action="{% url 'pizzeria:add_to_cart' %}" method="post" class="add-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="producto_id" value="{{ bebida.id }}">
+                        <input type="hidden" name="precio" value="{{ bebida.precio_base }}">
+                        <button type="submit" class="btn btn-primary">Agregar al carrito</button>
+                    </form>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-products">
+                <p>No hay bebidas disponibles en este momento.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

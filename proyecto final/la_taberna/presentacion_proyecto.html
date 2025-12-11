@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Presentación Proyecto La Taberna</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Diapositivas del Proyecto Pizzería La Taberna">
+    
+    <!-- Reveal.js styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css" id="theme">
+
+    <style>
+        .reveal h1 { font-size: 2.5em; color: #ffb86c; text-transform: none; }
+        .reveal h2 { font-size: 1.8em; color: #8be9fd; text-transform: none; }
+        .reveal h3 { font-size: 1.3em; color: #bd93f9; text-transform: none; }
+        .reveal p, .reveal li { font-size: 0.8em; line-height: 1.6; }
+        .highlight { color: #50fa7b; font-weight: bold; }
+        .badge { background: #ff79c6; color: #282a36; padding: 4px 12px; border-radius: 20px; font-size: 0.6em; vertical-align: middle; }
+        .code-snippet { background: #282a36; border: 1px solid #6272a4; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.6em; text-align: left; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .flex-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .card { background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 10px; flex: 1; min-width: 250px; border: 1px solid #44475a; }
+        .footer-info { font-size: 0.5em !important; color: #6272a4; margin-top: 50px !important; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Diapositiva 1: Portada -->
+            <section>
+                <h1>🍕 Pizzería "La Taberna"</h1>
+                <h3>Sistema Integral de Gestión de Restaurante</h3>
+                <p>Metodologías de Desarrollo de Software</p>
+                <div style="margin-top: 40px; border-top: 1px solid #6272a4; padding-top: 20px;">
+                    <p>📍 JR Cusco 202 Espinar<br>
+                    📞 +51 986621422</p>
+                </div>
+            </section>
+
+            <!-- Diapositiva 2: Introducción -->
+            <section>
+                <h2>📜 Introducción y Problemática</h2>
+                <div class="flex-container">
+                    <div class="card">
+                        <h3>🔴 El Problema</h3>
+                        <ul>
+                            <li>Gestión manual ineficiente.</li>
+                            <li>Pérdida de comandas.</li>
+                            <li>Descontrol en el inventario de ingredientes.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🟢 La Solución</h3>
+                        <ul>
+                            <li>Sistema Web Centralizado.</li>
+                            <li>Control de roles (Cajero, Cocinero, Repartidor).</li>
+                            <li>Trazabilidad total del pedido.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diapositiva 3: Objetivos -->
+            <section>
+                <h2>🎯 Objetivos del Proyecto</h2>
+                <div style="text-align: left; max-width: 800px; margin: auto;">
+                    <p><span class="highlight">Objetivo General:</span> Automatizar el flujo operativo de "La Taberna" mediante una aplicación web escalable.</p>
+                    <hr style="border-color: #44475a;">
+                    <p><span class="highlight">Objetivos Específicos:</span></p>
+                    <ul>
+                        <li>Implementar un sistema de pedidos con estados en tiempo real.</li>
+                        <li>Gestionar recetas dinámicas para control de stock.</li>
+                        <li>Adaptar métodos de pago locales (Yape, Plin).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Diapositiva 4: Arquitectura Técnica -->
+            <section>
+                <h2>🛠️ Stack Tecnológico</h2>
+                <div class="flex-container">
+                    <div class="card">
+                        <h3>Backend</h3>
+                        <p><strong>Python</strong> + <strong>Django 4.x</strong></p>
+                        <p>Seguridad robusta, ORM potente y arquitectura MVT (Modelo-Vista-Template).</p>
+                    </div>
+                    <div class="card">
+                        <h3>Datos</h3>
+                        <p><strong>SQLite</strong></p>
+                        <p>Base de datos relacional integrada para desarrollo ágil y portabilidad.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Frontend</h3>
+                        <p><strong>HTML5 / CSS3 / JS</strong></p>
+                        <p>Diseño responsivo y amigable para dispositivos móviles.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diapositiva 5: Modelo de Datos Principal -->
+            <section>
+                <h2>🗂️ Modelo de Datos (Core)</h2>
+                <p>Estructura relacional centrada en el Cliente.</p>
+                <div class="code-snippet">
+class Cliente(models.Model):
+    nombre = models.CharField(...)
+    email = models.EmailField(...)
+
+class Direccion(models.Model):
+    cliente = ForeignKey(Cliente)
+    calle = CharField(...)
+    # Soporta múltiples direcciones (Casa, Trabajo)
+
+class Telefono(models.Model):
+    cliente = ForeignKey(Cliente)
+    tipo = Choice('Móvil', 'Fijo')
+                </div>
+            </section>
+
+            <!-- Diapositiva 6: Productos y Menú -->
+            <section>
+                <h2>🍕 Gestión Avanzada de Productos</h2>
+                <div class="flex-container">
+                    <div class="card">
+                        <h3>Flexible</h3>
+                        <p>Precios diferenciados por tamaño:<br> <span class="badge">Personal</span> <span class="badge">Mediana</span> <span class="badge">Familiar</span></p>
+                    </div>
+                    <div class="card">
+                        <h3>Recetas</h3>
+                        <p>Cada pizza está vinculada a sus ingredientes (Modelo <code>PizzaIngrediente</code>) para descontar stock automáticamente.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diapositiva 7: Flujo de Pedidos -->
+            <section>
+                <h2>🔄 Ciclo de Vida del Pedido</h2>
+                <p>Control total desde la solicitud hasta la entrega.</p>
+                <ol style="font-size: 0.9em;">
+                    <li>🛒 <strong>Carrito:</strong> Cliente o Cajero añade productos.</li>
+                    <li>✅ <strong>Confirmado:</strong> Se procesa el pago.</li>
+                    <li>👨‍🍳 <strong>En Preparación:</strong> Cocina recibe la comanda.</li>
+                    <li>🔥 <strong>Horneado:</strong> Control de tiempos de cocción.</li>
+                    <li>🛵 <strong>En Camino:</strong> Asignado a Repartidor.</li>
+                    <li>🏁 <strong>Entregado:</strong> Finalización del servicio.</li>
+                </ol>
+            </section>
+
+            <!-- Diapositiva 8: Roles y Seguridad -->
+            <section>
+                <h2>👥 Roles de Usuario</h2>
+                <p>Nivel de acceso basado en <code>AbstractUser</code> de Django.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div style="text-align: right;">
+                        <p><span class="badge">Administrador</span> Acceso total y reportes.</p>
+                        <p><span class="badge">Cajero</span> Gestión de pedidos y cobros.</p>
+                    </div>
+                    <div style="text-align: left;">
+                        <p><span class="badge">Cocinero</span> Vista de comandas de cocina.</p>
+                        <p><span class="badge">Repartidor</span> Gestión de rutas y entregas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diapositiva 9: Pagos y Finanzas -->
+            <section>
+                <h2>💰 Gestión de Pagos</h2>
+                <p>Adaptado a la realidad local.</p>
+                <ul>
+                    <li>Soporte para múltiples formas de pago:
+                        <br><br>
+                        <span class="badge" style="background:#50fa7b; color: #282a36">Efectivo</span>
+                        <span class="badge" style="background:#8be9fd; color: #282a36">Tarjeta</span>
+                        <span class="badge" style="background:#bd93f9; color: #282a36">Yape</span>
+                        <span class="badge" style="background:#ffb86c; color: #282a36">Plin</span>
+                    </li>
+                    <li style="margin-top: 20px;">Registro de propinas y referencias de transferencia.</li>
+                    <li>Estados de pago: <em>Pendiente, Completado, Reembolsado</em>.</li>
+                </ul>
+            </section>
+
+            <!-- Diapositiva 10: Inventario -->
+            <section>
+                <h2>📦 Control de Inventario</h2>
+                <div class="code-snippet">
+class MovimientoInventario(models.Model):
+    TIPO = ['Entrada', 'Salida', 'Ajuste']
+    ingrediente = ForeignKey(Ingrediente)
+    cantidad = DecimalField(...)
+    motivo = TextField(...)
+                </div>
+                <p style="margin-top: 20px;">El sistema permite auditar manual o automáticamente cada gramo de ingrediente utilizado.</p>
+            </section>
+
+            <!-- Diapositiva 11: Conclusión -->
+            <section>
+                <h2>🚀 Conclusiones</h2>
+                <h3>La Taberna 2.0</h3>
+                <p>Hemos logrado transformar un proceso manual en una experiencia digital eficiente.</p>
+                <br>
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <p><strong>Estatus:</strong> Listo para despliegue ✅</p>
+                    <p><strong>Próximos pasos:</strong> Facturación Electrónica y App Móvil.</p>
+                </div>
+                <p class="footer-info">Gracias por su atención.</p>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            transition: 'convex', // none/fade/slide/convex/concave/zoom
+            controls: true,
+            progress: true,
+            center: true
+        });
+    </script>
+</body>
+</html>

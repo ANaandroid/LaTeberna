@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Pedido Confirmado - La Taberna{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="confirmation-box">
+            <div class="confirmation-icon">✅</div>
+            <h1>¡Pedido Confirmado!</h1>
+            <p class="confirmation-number">Pedido #{{ pedido.id }}</p>
+            
+            <div class="confirmation-details">
+                <div class="detail-row">
+                    <span class="detail-label">Estado:</span>
+                    <span class="detail-value status-badge">{{ pedido.get_estado_display }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Tipo de Servicio:</span>
+                    <span class="detail-value">{{ pedido.get_tipo_servicio_display }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Fecha:</span>
+                    <span class="detail-value">{{ pedido.fecha_hora|date:"d/m/Y H:i" }}</span>
+                </div>
+            </div>
+
+            <div class="order-items">
+                <h3>Tu Pedido</h3>
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Tamaño</th>
+                            <th>Cant.</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for linea in pedido.lineas.all %}
+                        <tr>
+                            <td>{{ linea.producto.nombre }}</td>
+                            <td>{{ linea.tamanio|default:"-" }}</td>
+                            <td>{{ linea.cantidad }}</td>
+                            <td>S/ {{ linea.subtotal }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3"><strong>Total</strong></td>
+                            <td><strong>S/ {{ pedido.total }}</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            {% if pedido.observaciones %}
+            <div class="order-notes">
+                <h4>Observaciones:</h4>
+                <p>{{ pedido.observaciones }}</p>
+            </div>
+            {% endif %}
+
+            <div class="confirmation-message">
+                <p>🍕 Tu pedido está siendo preparado con mucho cariño.</p>
+                <p>¡Gracias por elegir La Taberna!</p>
+            </div>
+
+            <a href="{% url 'pizzeria:home' %}" class="btn btn-primary btn-lg">Volver al Inicio</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

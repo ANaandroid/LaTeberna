@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Menú de Pizzas - La Taberna{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">🍕 Nuestras Pizzas</h1>
+        <p class="page-subtitle">Elige tu pizza favorita en el tamaño que prefieras</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="size-legend">
+            <span class="legend-item"><strong>Personal:</strong> 1 persona</span>
+            <span class="legend-item"><strong>Mediana:</strong> 2-3 personas</span>
+            <span class="legend-item"><strong>Familiar:</strong> 4+ personas</span>
+        </div>
+
+        <div class="menu-grid">
+            {% for item in pizzas_con_precios %}
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <span class="pizza-icon">🍕</span>
+                    <h3 class="menu-name">{{ item.pizza.nombre }}</h3>
+                </div>
+                <p class="menu-description">{{ item.pizza.descripcion|default:"Pizza artesanal con ingredientes frescos" }}</p>
+                
+                <div class="size-options">
+                    {% if item.precios.Personal %}
+                    <form action="{% url 'pizzeria:add_to_cart' %}" method="post" class="size-option">
+                        {% csrf_token %}
+                        <input type="hidden" name="producto_id" value="{{ item.pizza.id }}">
+                        <input type="hidden" name="tamanio" value="Personal">
+                        <input type="hidden" name="precio" value="{{ item.precios.Personal }}">
+                        <div class="size-info">
+                            <span class="size-name">Personal</span>
+                            <span class="size-price">S/ {{ item.precios.Personal }}</span>
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-add">+</button>
+                    </form>
+                    {% endif %}
+                    
+                    {% if item.precios.Mediana %}
+                    <form action="{% url 'pizzeria:add_to_cart' %}" method="post" class="size-option">
+                        {% csrf_token %}
+                        <input type="hidden" name="producto_id" value="{{ item.pizza.id }}">
+                        <input type="hidden" name="tamanio" value="Mediana">
+                        <input type="hidden" name="precio" value="{{ item.precios.Mediana }}">
+                        <div class="size-info">
+                            <span class="size-name">Mediana</span>
+                            <span class="size-price">S/ {{ item.precios.Mediana }}</span>
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-add">+</button>
+                    </form>
+                    {% endif %}
+                    
+                    {% if item.precios.Familiar %}
+                    <form action="{% url 'pizzeria:add_to_cart' %}" method="post" class="size-option">
+                        {% csrf_token %}
+                        <input type="hidden" name="producto_id" value="{{ item.pizza.id }}">
+                        <input type="hidden" name="tamanio" value="Familiar">
+                        <input type="hidden" name="precio" value="{{ item.precios.Familiar }}">
+                        <div class="size-info">
+                            <span class="size-name">Familiar</span>
+                            <span class="size-price">S/ {{ item.precios.Familiar }}</span>
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-add">+</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-products">
+                <p>No hay pizzas disponibles en este momento.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

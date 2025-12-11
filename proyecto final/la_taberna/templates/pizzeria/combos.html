@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Combos y Ofertas - La Taberna{% endblock %}
+
+{% block content %}
+<section class="page-header page-header-combo">
+    <div class="container">
+        <h1 class="page-title">🎁 Combos y Ofertas</h1>
+        <p class="page-subtitle">¡Aprovecha nuestras ofertas especiales y ahorra!</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="product-grid combos-grid">
+            {% for combo in combos %}
+            <div class="product-card combo-card-large">
+                <div class="combo-badge">
+                    <span>💰 OFERTA</span>
+                </div>
+                <div class="product-image combo-image">
+                    <span class="product-emoji">🎁</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">{{ combo.nombre }}</h3>
+                    <p class="product-description">{{ combo.descripcion }}</p>
+                    <div class="combo-price">
+                        <span class="price-label">Precio especial:</span>
+                        <span class="price-value">S/ {{ combo.precio_base }}</span>
+                    </div>
+                    <form action="{% url 'pizzeria:add_to_cart' %}" method="post" class="add-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="producto_id" value="{{ combo.id }}">
+                        <input type="hidden" name="precio" value="{{ combo.precio_base }}">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            🛒 Agregar al carrito
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-products">
+                <p>No hay combos disponibles en este momento.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-info">
+    <div class="container">
+        <div class="info-box">
+            <h3>📢 ¿Sabías que...?</h3>
+            <p>Puedes personalizar tus pizzas del combo. ¡Pregunta por nuestra pizza "Al Gusto" con hasta 5 ingredientes!</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
